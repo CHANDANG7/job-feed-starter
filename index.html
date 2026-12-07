@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pehla Kadam · Fresher Job Feed</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --green-soft: #ecfdf5;
+      --green-text: #047857;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px 14px;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .source-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 247, 251, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    input[type="search"],
+    select {
+      width: 100%;
+      font-size: 16px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    main {
+      padding: 16px;
+    }
+
+    .feed-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .job-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .company {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .posted-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .badge-city {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge-exp {
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .job-id {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .apply-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      margin-top: 12px;
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #f9fafb;
+    }
+
+    footer {
+      padding: 20px 16px 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .header {
+        padding: 24px 20px 18px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .controls-wrap {
+        padding: 14px 20px;
+      }
+
+      .input-group {
+        flex-direction: row;
+      }
+
+      select {
+        width: 210px;
+        flex-shrink: 0;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .feed-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="brand-row">
+        <h1>Pehla Kadam · Fresher Jobs</h1>
+        <span class="source-pill" id="modeBadge">Loading feed…</span>
+      </div>
+      <p class="subtitle">Cleaned, deduplicated entry-level &amp; internship roles sorted newest first.</p>
+    </div>
+  </header>
+
+  <section class="controls-wrap" aria-label="Job filters">
+    <div class="container controls">
+      <div class="input-group">
+        <div class="search-box">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search role (e.g. Analyst, Intern, Frontend)..."
+            aria-label="Search by role title"
+          />
+        </div>
+        <select id="cityFilter" aria-label="Filter by city">
+          <option value="">All cities</option>
+        </select>
+      </div>
+      <div class="meta-bar">
+        <span id="resultsCount">0 jobs</span>
+        <label class="toggle-label">
+          <input type="checkbox" id="fresherToggle" checked />
+          Fresher only (0–1 yr)
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div id="feedList" class="feed-list" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Fictional job dataset for the Pehla Kadam engineering task.
+    </div>
+  </footer>
+
+  <script>
+    const CITY_ALIASES = {
+      bangalore: "Bengaluru",
+      gurgaon: "Gurugram",
+      delhi: "New Delhi",
+      "navi mumbai": "Mumbai",
+    };
+
+    function normText(value) {
+      return String(value || "").trim().replace(/\s+/g, " ");
+    }
+
+    function toTitleCase(str) {
+      return str.toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+
+    function normalizeCity(city) {
+      const cleaned = normText(city);
+      const key = cleaned.toLowerCase();
+      return CITY_ALIASES[key] || toTitleCase(cleaned);
+    }
+
+    function minYears(experience) {
+      const e = String(experience || "").toLowerCase();
+      if (e.includes("fresher") || e.includes("intern")) {
+        return 0;
+      }
+      const nums = e.match(/\d+/g);
+      return nums ? Math.min(...nums.map(Number)) : null;
+    }
+
+    function isFresher(job) {
+      const y = minYears(job.experience);
+      return y !== null && y <= 1;
+    }
+
+    function dedupe(jobs) {
+      const seen = new Set();
+      const out = [];
+      for (const job of jobs) {
+        const key = [
+          normText(job.company).toLowerCase(),
+          normText(job.title).toLowerCase(),
+          normalizeCity(job.city).toLowerCase(),
+        ].join("|");
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(job);
+        }
+      }
+      return out;
+    }
+
+    function searchJobsLocal(jobs, { city = "", q = "", fresherOnly = true } = {}) {
+      const cleaned = dedupe(jobs).map((j) => ({
+        ...j,
+        city: normalizeCity(j.city),
+      }));
+      let out = fresherOnly ? cleaned.filter(isFresher) : cleaned;
+
+      if (city.trim()) {
+        const target = normalizeCity(city).toLowerCase();
+        out = out.filter((j) => j.city.toLowerCase() === target);
+      }
+      if (q.trim()) {
+        const needle = q.trim().toLowerCase();
+        out = out.filter((j) => String(j.title || "").toLowerCase().includes(needle));
+      }
+      return out.sort((a, b) => String(b.posted_on || "").localeCompare(String(a.posted_on || "")));
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    const cityFilter = document.getElementById("cityFilter");
+    const fresherToggle = document.getElementById("fresherToggle");
+    const feedList = document.getElementById("feedList");
+    const resultsCount = document.getElementById("resultsCount");
+    const modeBadge = document.getElementById("modeBadge");
+
+    let rawJobs = [];
+    let useApi = false;
+    let debounceTimer = null;
+
+    function populateCities(jobs) {
+      const previous = cityFilter.value;
+      const cities = Array.from(new Set(jobs.map((j) => normalizeCity(j.city)))).sort();
+      cityFilter.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "";
+      allOpt.textContent = "All cities";
+      cityFilter.appendChild(allOpt);
+      for (const city of cities) {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        cityFilter.appendChild(opt);
+      }
+      if (cities.includes(previous)) {
+        cityFilter.value = previous;
+      }
+    }
+
+    function renderJobs(jobs) {
+      feedList.innerHTML = "";
+      const label = fresherToggle.checked ? "fresher" : "matching";
+      resultsCount.textContent = `${jobs.length} ${label} job${jobs.length === 1 ? "" : "s"} · newest first`;
+
+      if (jobs.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const msg = document.createElement("p");
+        msg.textContent = "No jobs match your current filters.";
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "reset-btn";
+        resetBtn.textContent = "Reset filters";
+        resetBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          cityFilter.value = "";
+          fresherToggle.checked = true;
+          applyFilters();
+        });
+        empty.appendChild(msg);
+        empty.appendChild(resetBtn);
+        feedList.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const job of jobs) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const left = document.createElement("div");
+        const title = document.createElement("h2");
+        title.className = "job-title";
+        title.textContent = job.title;
+        const company = document.createElement("p");
+        company.className = "company";
+        company.textContent = job.company;
+        left.appendChild(title);
+        left.appendChild(company);
+
+        const date = document.createElement("span");
+        date.className = "posted-date";
+        date.textContent = job.posted_on || "";
+
+        top.appendChild(left);
+        top.appendChild(date);
+
+        const badges = document.createElement("div");
+        badges.className = "badges";
+
+        const cityBadge = document.createElement("span");
+        cityBadge.className = "badge badge-city";
+        cityBadge.textContent = job.city;
+
+        const expBadge = document.createElement("span");
+        expBadge.className = "badge badge-exp";
+        expBadge.textContent = job.experience;
+
+        badges.appendChild(cityBadge);
+        badges.appendChild(expBadge);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const idTag = document.createElement("span");
+        idTag.className = "job-id";
+        idTag.textContent = job.id || "";
+
+        const link = document.createElement("a");
+        link.className = "apply-btn";
+        link.href = job.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View post";
+
+        footer.appendChild(idTag);
+        footer.appendChild(link);
+
+        card.appendChild(top);
+        card.appendChild(badges);
+        card.appendChild(footer);
+        frag.appendChild(card);
+      }
+      feedList.appendChild(frag);
+    }
+
+    async function applyFilters() {
+      const city = cityFilter.value;
+      const q = searchInput.value;
+      const fresherOnly = fresherToggle.checked;
+
+      if (useApi) {
+        const params = new URLSearchParams();
+        if (city) params.set("city", city);
+        if (q.trim()) params.set("q", q.trim());
+        params.set("fresher_only", String(fresherOnly));
+        const res = await fetch(`./jobs?${params.toString()}`);
+        if (res.ok) {
+          const jobs = await res.json();
+          renderJobs(jobs);
+          return;
+        }
+      }
+
+      const jobs = searchJobsLocal(rawJobs, { city, q, fresherOnly });
+      renderJobs(jobs);
+    }
+
+    async function init() {
+      try {
+        // Prefer the Python backend API when available; fall back to static data/jobs.json on GitHub Pages/Vercel.
+        const apiRes = await fetch("./jobs?fresher_only=false").catch(() => null);
+        if (apiRes && apiRes.ok && (apiRes.headers.get("content-type") || "").includes("application/json")) {
+          const allJobs = await apiRes.json();
+          useApi = true;
+          modeBadge.textContent = "API connected";
+          populateCities(allJobs);
+          await applyFilters();
+          return;
+        }
+
+        const staticRes = await fetch("./data/jobs.json");
+        if (!staticRes.ok) {
+          throw new Error(`HTTP ${staticRes.status}`);
+        }
+        rawJobs = await staticRes.json();
+        useApi = false;
+        modeBadge.textContent = "Static JSON feed";
+        populateCities(rawJobs);
+        await applyFilters();
+      } catch (err) {
+        modeBadge.textContent = "Load error";
+        feedList.innerHTML = "";
+        const box = document.createElement("div");
+        box.className = "empty-state";
+        box.textContent = "Could not load job data. Serve via FastAPI (uvicorn app:app) or a static HTTP server.";
+        feedList.appendChild(box);
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(applyFilters, 150);
+    });
+    cityFilter.addEventListener("change", applyFilters);
+    fresherToggle.addEventListener("change", applyFilters);
+
+    init();
+  </script>
+</body>
+</html>
