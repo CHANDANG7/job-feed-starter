@@ -1,5 +1,3 @@
-from fastapi.testclient import TestClient
-
 from app import app
 from jobfeed.feed import fresher_feed, load, normalize_city, search
 
@@ -51,21 +49,25 @@ def test_fresher_feed_dedupes_city_aliases():
 
 
 def test_api_get_jobs_and_frontend():
-    client = TestClient(app)
+    client = app.test_client()
 
-    resp = client.get("/jobs", params={"city": "Pune", "q": "analyst"})
+    resp = client.get("/jobs?city=Pune&q=analyst")
     assert resp.status_code == 200
-    data = resp.json()
+    data = resp.get_json()
     assert len(data) > 0
     assert all(item["city"] == "Pune" for item in data)
     assert all("analyst" in item["title"].lower() for item in data)
     dates = [item["posted_on"] for item in data]
     assert dates == sorted(dates, reverse=True)
 
+    all_resp = client.get("/jobs?fresher_only=false")
+    assert all_resp.status_code == 200
+    assert len(all_resp.get_json()) == 231
+
     root = client.get("/")
     assert root.status_code == 200
-    assert "Pehla Kadam" in root.text
+    assert b"Pehla Kadam" in root.data
 
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json() == {"status": "ok"}
+    assert health.get_json() == {"status": "ok"}

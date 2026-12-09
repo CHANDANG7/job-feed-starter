@@ -603,7 +603,7 @@
         feedList.innerHTML = "";
         const box = document.createElement("div");
         box.className = "empty-state";
-        box.textContent = "Could not load job data. Serve via FastAPI (uvicorn app:app) or a static HTTP server.";
+        box.textContent = "Could not load job data. Serve via python app.py or a static HTTP server.";
         feedList.appendChild(box);
       }
     }
